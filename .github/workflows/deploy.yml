@@ -1,13 +1,7 @@
 name: Deploy MILION Frontend
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - "**/*.md"
-      - "docs/**"
-      - ".github/ISSUE_TEMPLATE/**"
+  # [MODIFIED] Production deployment is manual-only; pushes to main no longer deploy to VPS.
   workflow_dispatch:
 
 concurrency:
