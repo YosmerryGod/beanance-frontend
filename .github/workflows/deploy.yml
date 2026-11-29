@@ -1,8 +1,10 @@
 name: Deploy MILION Frontend
 
 on:
-  # [MODIFIED] Production deployment is manual-only; pushes to main no longer deploy to VPS.
-  workflow_dispatch:
+  # [MODIFIED] Run the deployment workflow only when changes are pushed to main.
+  push:
+    branches:
+      - main
 
 concurrency:
   group: milion-frontend-production
