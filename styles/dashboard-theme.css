@@ -852,3 +852,211 @@ main.app-shell.theme-dark .dashboard-page .dashboard-table td {
   main.app-shell .desktop-sidebar-navigation { display: none !important; }
   main.app-shell .sidebar-backdrop:not(.is-open) { display: none !important; }
 }
+/* [ADDED] Compact the Top Strategies heading so its text block aligns with See All on the home dashboard. */
+@media (max-width: 760px) {
+  main.app-shell .dashboard-page .dashboard-section:first-child .dashboard-section-heading {
+    align-items: center !important; /* [MODIFIED] Vertically align the heading block with See All. */
+  }
+
+  main.app-shell .dashboard-page .dashboard-section:first-child .dashboard-section-heading h2 {
+    font-size: clamp(18px, 4.8vw, 20px) !important; /* [MODIFIED] Reduce the Top Strategies title size. */
+    line-height: 1.15 !important;
+  }
+
+  main.app-shell .dashboard-page .dashboard-section:first-child .dashboard-section-heading .muted {
+    margin-top: 3px !important; /* [MODIFIED] Tighten the title/subtitle spacing. */
+    font-size: 10px !important; /* [MODIFIED] Reduce the supporting subtitle size. */
+    line-height: 1.3 !important;
+  }
+}
+
+
+/* [ADDED] Mobile-first layout foundation shared by every MILION page. */
+@media (max-width: 760px) {
+  html,
+  body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  main.app-shell {
+    width: 100% !important;
+    min-width: 320px !important;
+    min-height: 100svh !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 0 calc(108px + env(safe-area-inset-bottom)) !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  main.app-shell .app-content {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 100svh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding-inline: 16px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  main.app-shell .topbar {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 60px !important;
+    height: auto !important;
+    padding-block: 9px !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  main.app-shell .topbar .nav-greeting {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  main.app-shell .topbar .nav-greeting strong {
+    display: block !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  main.app-shell .topbar .top-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    gap: 7px !important;
+  }
+
+  main.app-shell .topbar .icon-button,
+  main.app-shell .topbar .theme-toggle,
+  main.app-shell .topbar .notification-button {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 13px !important;
+  }
+
+  main.app-shell .page {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    padding: 18px 0 28px !important;
+    box-sizing: border-box !important;
+  }
+
+  main.app-shell .page > *,
+  main.app-shell .dashboard-section,
+  main.app-shell .discover-top-section,
+  main.app-shell .discover-list-section,
+  main.app-shell .trader-profile-section,
+  main.app-shell .market-chart-section,
+  main.app-shell .market-info-panel,
+  main.app-shell .market-orderbook,
+  main.app-shell .portfolio-tab-panel {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  main.app-shell .simple-page {
+    min-height: calc(100svh - 150px) !important;
+    padding-top: 20px !important;
+  }
+
+  main.app-shell .simple-page h1 {
+    font-size: clamp(24px, 7vw, 30px) !important;
+    line-height: 1.15 !important;
+    overflow-wrap: anywhere;
+  }
+
+  main.app-shell .dashboard-table-wrap,
+  main.app-shell .market-table-wrap,
+  main.app-shell .portfolio-history-list {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  main.app-shell .dashboard-table,
+  main.app-shell .market-table {
+    max-width: none !important;
+  }
+
+  main.app-shell .bottom-nav {
+    width: calc(100% - 24px) !important;
+    max-width: 520px !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box !important;
+    z-index: 100 !important;
+  }
+
+  main.app-shell .modal-backdrop {
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  main.app-shell .create-sheet {
+    width: 100% !important;
+    max-width: 560px !important;
+    max-height: min(86svh, 760px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    box-sizing: border-box !important;
+  }
+
+  main.app-shell .notification-popover,
+  main.app-shell .discover-filter-popover {
+    max-width: calc(100vw - 32px) !important;
+    box-sizing: border-box !important;
+  }
+
+  main.app-shell .toast {
+    width: max-content !important;
+    max-width: calc(100vw - 32px) !important;
+    white-space: normal !important;
+    text-align: center !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* [ADDED] Tighten shared spacing on narrow phones without changing tablet or desktop layouts. */
+@media (max-width: 390px) {
+  main.app-shell .app-content {
+    padding-inline: 12px !important;
+  }
+
+  main.app-shell .topbar {
+    gap: 6px !important;
+  }
+
+  main.app-shell .topbar .top-actions {
+    gap: 5px !important;
+  }
+
+  main.app-shell .bottom-nav {
+    width: calc(100% - 20px) !important;
+    padding-inline: 5px !important;
+    gap: 2px !important;
+  }
+
+  main.app-shell .nav-item.active {
+    padding-inline: 7px !important;
+  }
+}
